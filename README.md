@@ -2,24 +2,33 @@
 
 A Streamlit-based Retail Field Operations Management Application designed to manage Business Development Managers (BDMs), retail outlets, field visits, and operational activities.
 
-## Project Overview
+## Live Application
 
-The Microsystems Retail Field Operations Platform provides a centralized application with separate Admin and BDM portals.
+**Live URL:**  
+https://microsystems-6dhvzemnht4byevxptjy9s.streamlit.app/
 
-It helps management monitor field operations, manage BDM accounts, maintain outlet information, track visits, and review operational performance.
+### Admin Login Credentials
 
----
-
-## 1. Admin Portal – Login Credentials
-
-**Role:** Admin / Management
-
-| Field | Credentials |
+| Field | Value |
 |---|---|
 | Username | `admin_test` |
 | Password | `Admin@12345` |
 
-**Note:** These are development test credentials. They will work in the deployed application only if the corresponding Admin account has been initialized in its database.
+**Note:** These are development test credentials. Admin login works when the corresponding account is initialized in the deployed application's database.
+
+---
+
+## 1. Project Overview
+
+The Microsystems Retail Field Operations Platform provides a centralized application with separate Admin and BDM portals.
+
+It enables management to manage BDM accounts, maintain outlet information, monitor field visits, review billing information, and track operational performance.
+
+---
+
+## 2. Admin Portal
+
+The Admin accesses the Management Portal using the administrator credentials.
 
 ### Admin Functionalities
 
@@ -33,28 +42,32 @@ It helps management monitor field operations, manage BDM accounts, maintain outl
 
 ---
 
-## 2. BDM Portal – Example Login Credentials
+## 3. BDM Account Creation and Login Process
 
-**Role:** Business Development Manager
+BDM accounts are created and authorized by the Admin through the User Management module.
 
-BDM accounts are created by the Admin through the User Management section.
+### Account Creation Process
 
-The initial login credentials follow this format:
+1. The Admin logs in to the application.
+2. The Admin navigates to the User Management section.
+3. The Admin creates a BDM user account and assigns the corresponding BDM details.
+4. The system creates the user account with login credentials.
+5. The authorized BDM can log in using the assigned credentials.
+6. After successful authentication, the BDM is redirected to the BDM Portal.
 
-- **Username:** Full BDM name
-- **Password:** First name followed by `@12345`
+### Initial BDM Login Credential Format
 
-### Example Credentials
+- **Username:** Full BDM name.
+- **Initial Password:** First name followed by `@12345`.
 
-| BDM Username | Example Password |
+**Example:**
+
+| BDM Username | Initial Password |
 |---|---|
 | `Dhanush P` | `Dhanush@12345` |
 | `Ilango M` | `Ilango@12345` |
-| `Vetri S` | `Vetri@12345` |
-| `Prakash M` | `Prakash@12345` |
-| `Sundar R` | `Sundar@12345` |
 
-**Important:** The above are examples illustrating the initial credential format. They are not confirmation that these accounts already exist in the deployed application. The Admin must create the corresponding BDM accounts before they can log in.
+These are examples of the credential format. The Admin must create the corresponding accounts before BDMs can log in.
 
 ### BDM Functionalities
 
@@ -70,17 +83,10 @@ The initial login credentials follow this format:
 
 ---
 
-## 3. Live Application
-
-**Access the deployed application here:**
-
-https://microsystems-6dhvzemnht4byevxptjy9s.streamlit.app/
-
----
-
 ## 4. Key Features
 
 ### Management Operations
+
 - Centralized management dashboard
 - BDM account creation and management
 - Outlet information management
@@ -89,6 +95,7 @@ https://microsystems-6dhvzemnht4byevxptjy9s.streamlit.app/
 - User account activation and deactivation
 
 ### Field Operations
+
 - Individual BDM dashboard
 - Outlet-level information
 - Weekly beat planning
@@ -98,6 +105,7 @@ https://microsystems-6dhvzemnht4byevxptjy9s.streamlit.app/
 - Visit checklist and action tracking
 
 ### Data and Performance
+
 - CSV-based business datasets
 - SQLite-based application database
 - Operational summaries and visualizations
@@ -196,4 +204,3 @@ https://github.com/K-Maneesha/MICROSYSTEMS
 
 **Maneesha K**  
 B.Tech – Information Technology
-
