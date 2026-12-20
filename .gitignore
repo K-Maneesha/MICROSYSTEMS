@@ -1,0 +1,13 @@
+@'
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+*.db
+*.sqlite
+*.sqlite3
+.env
+.streamlit/secrets.toml
+.vscode/
+.idea/
+'@ | Set-Content .gitignore
