@@ -19,6 +19,8 @@ import streamlit as st
 # IMPORT APPLICATION MODULES
 # ==========================================
 
+from app.database.db import initialize_database
+
 from app.pages.login import show_login_page
 from app.pages.bdm_dashboard import show_bdm_dashboard
 from app.pages.management_dashboard import show_management_dashboard
@@ -42,6 +44,13 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
+
+
+# ==========================================
+# DATABASE INITIALIZATION
+# ==========================================
+
+initialize_database()
 
 
 # ==========================================
