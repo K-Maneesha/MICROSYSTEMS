@@ -1,4 +1,18 @@
 
+import sys
+from pathlib import Path
+
+# ==========================================
+# PROJECT ROOT PATH
+# STREAMLIT CLOUD IMPORT FIX
+# ==========================================
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+
 import streamlit as st
 
 # ==========================================
@@ -40,8 +54,6 @@ def apply_app_styles():
         """
 <style>
 
-/* GLOBAL */
-
 .stApp {
     background-color: #F1F5F9;
     color: #172B4D;
@@ -57,9 +69,6 @@ def apply_app_styles():
     padding-top: 1.5rem;
     padding-bottom: 2.5rem;
 }
-
-
-/* HEADINGS */
 
 h1 {
     color: #102A43 !important;
@@ -89,7 +98,6 @@ h4 {
     color: #334E68;
     font-size: 15px;
 }
-
 
 /* TOP HEADER */
 
@@ -140,7 +148,6 @@ h4 {
     margin-top: 3px;
 }
 
-
 /* SIDEBAR */
 
 section[data-testid="stSidebar"] {
@@ -178,11 +185,7 @@ section[data-testid="stSidebar"] label {
     font-size: 15px;
 }
 
-
-/* ==========================================
-   SIDEBAR RADIO WIDGET
-   REMOVE EMPTY NAVIGATION LABEL
-========================================== */
+/* SIDEBAR RADIO */
 
 section[data-testid="stSidebar"] [data-testid="stRadio"] {
     width: 100% !important;
@@ -194,8 +197,6 @@ section[data-testid="stSidebar"] [data-testid="stRadio"] {
     margin: 0 !important;
 }
 
-/* Hide the empty widget label */
-
 section[data-testid="stSidebar"] [data-testid="stRadio"] [data-testid="stWidgetLabel"] {
     display: none !important;
     height: 0 !important;
@@ -203,8 +204,6 @@ section[data-testid="stSidebar"] [data-testid="stRadio"] [data-testid="stWidgetL
     margin: 0 !important;
     padding: 0 !important;
 }
-
-/* Radio group wrapper */
 
 section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] {
     width: 100% !important;
@@ -218,33 +217,22 @@ section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] {
     margin: 0 !important;
 }
 
-
-/* ==========================================
-   MENU BOXES
-   STYLE ONLY ACTUAL RADIO OPTIONS
-========================================== */
+/* MENU BOXES */
 
 section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] > label {
     width: 100% !important;
     min-width: 100% !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
-
     display: flex !important;
     align-items: center !important;
-
     background: #EFF6FB !important;
     border: 1px solid #D5E3EF !important;
     border-radius: 10px !important;
-
     padding: 13px 15px !important;
     margin: 0 !important;
-
     transition: all 0.2s ease;
 }
-
-
-/* MENU TEXT */
 
 section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] > label p {
     color: #173B5E !important;
@@ -252,16 +240,10 @@ section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] > l
     font-weight: 700 !important;
 }
 
-
-/* MENU HOVER */
-
 section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] > label:hover {
     background: #DCECF7 !important;
     border-color: #4B91B5 !important;
 }
-
-
-/* SELECTED MENU */
 
 section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] > label:has(input:checked) {
     background: #123B5D !important;
@@ -269,31 +251,23 @@ section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] > l
     border-radius: 10px !important;
 }
 
-
-/* SELECTED MENU TEXT */
-
 section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] > label:has(input:checked) p {
     color: #FFFFFF !important;
     font-size: 16px !important;
     font-weight: 800 !important;
 }
 
-
-/* SELECTED RADIO INDICATOR */
-
 section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] > label:has(input:checked) svg {
     color: #FFFFFF !important;
     fill: #FFFFFF !important;
 }
 
-
-/* LOGOUT BUTTON FULL WIDTH */
+/* LOGOUT BUTTON */
 
 section[data-testid="stSidebar"] .stButton,
 section[data-testid="stSidebar"] .stButton button {
     width: 100% !important;
 }
-
 
 /* METRIC CARDS */
 
@@ -317,7 +291,6 @@ section[data-testid="stSidebar"] .stButton button {
     font-weight: 850 !important;
 }
 
-
 /* INPUT FIELDS */
 
 .stTextInput input,
@@ -337,7 +310,6 @@ section[data-testid="stSidebar"] .stButton button {
     border-radius: 8px !important;
 }
 
-
 /* BUTTONS */
 
 .stButton button,
@@ -354,9 +326,6 @@ section[data-testid="stSidebar"] .stButton button {
     transition: 0.2s ease;
 }
 
-
-/* FORCE WHITE BUTTON TEXT */
-
 .stButton button *,
 .stFormSubmitButton button *,
 [data-testid="stFormSubmitButton"] button * {
@@ -365,16 +334,12 @@ section[data-testid="stSidebar"] .stButton button {
     font-weight: 750 !important;
 }
 
-
-/* BUTTON HOVER */
-
 .stButton button:hover,
 .stFormSubmitButton button:hover {
     background-color: #104D69 !important;
     border-color: #104D69 !important;
     color: #FFFFFF !important;
 }
-
 
 /* TABLES AND FORMS */
 
@@ -390,7 +355,6 @@ section[data-testid="stSidebar"] .stButton button {
     padding: 5px;
 }
 
-
 /* ALERTS AND DIVIDERS */
 
 [data-testid="stAlert"] {
@@ -400,7 +364,6 @@ section[data-testid="stSidebar"] .stButton button {
 hr {
     border-color: #D9E2EC;
 }
-
 
 /* FOOTER */
 
@@ -420,11 +383,9 @@ hr {
     font-weight: 850;
 }
 
-
 /* RESPONSIVE */
 
 @media (max-width: 700px) {
-
     .top-header {
         padding: 15px;
         flex-direction: column;
@@ -439,7 +400,6 @@ hr {
     .brand-title {
         font-size: 21px;
     }
-
 }
 
 </style>
@@ -574,7 +534,6 @@ def run_application():
 
     role = str(user.get("role", "")).strip()
 
-
     # ======================================
     # BDM PORTAL
     # ======================================
@@ -618,7 +577,6 @@ def run_application():
 
         elif selected_page == "Visit Management":
             show_visit_management(user)
-
 
     # ======================================
     # ADMIN PORTAL
@@ -673,7 +631,6 @@ def run_application():
 
         elif selected_page == "User Management":
             show_user_management()
-
 
     else:
 
