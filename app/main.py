@@ -19,7 +19,8 @@ import streamlit as st
 # IMPORT APPLICATION MODULES
 # ==========================================
 
-from app.database.db import initialize_database
+from app.database.db import initialize_database, get_connection
+from app.services.auth import create_user
 
 from app.pages.login import show_login_page
 from app.pages.bdm_dashboard import show_bdm_dashboard
@@ -51,6 +52,46 @@ st.set_page_config(
 # ==========================================
 
 initialize_database()
+
+
+# ==========================================
+# ADMIN ACCOUNT INITIALIZATION
+# ==========================================
+
+def initialize_admin_account():
+
+    try:
+        admin_username = st.secrets["ADMIN_USERNAME"]
+        admin_password = st.secrets["ADMIN_PASSWORD"]
+
+    except (KeyError, FileNotFoundError):
+        return
+
+    connection = get_connection()
+
+    try:
+        existing_admin = connection.execute(
+            """
+            SELECT user_id
+            FROM users
+            WHERE username = ?
+            """,
+            (admin_username,)
+        ).fetchone()
+
+    finally:
+        connection.close()
+
+    if existing_admin is None:
+
+        create_user(
+            username=admin_username,
+            password=admin_password,
+            role="Admin"
+        )
+
+
+initialize_admin_account()
 
 
 # ==========================================
